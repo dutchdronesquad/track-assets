@@ -1,17 +1,20 @@
 name: Preview cleanup
-# Never checks out pull request code; only removes that pull request's images from the previews branch.
+# Runs trusted default-branch code; removes stored previews only after confirming the PR is closed.
 on:
-  pull_request_target:
-    types: [closed]
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
 permissions: {}
 concurrency:
-  group: preview-cleanup-${{ github.event.pull_request.number }}
+  group: preview-cleanup
 jobs:
   cleanup:
     name: Cleanup
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: write
+      pull-requests: read
     steps:
       - name: Check out default branch
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,7 +26,7 @@ jobs:
         with:
           node-version: 26.14.0
       - name: Remove previews
-        run: node scripts/preview-comment.mjs remove ${{ github.event.pull_request.number }}
+        run: node scripts/cleanup-previews.mjs
         env:
           GH_TOKEN: ${{ github.token }}
           REPOSITORY: ${{ github.repository }}
