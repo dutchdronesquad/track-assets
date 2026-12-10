@@ -25,7 +25,7 @@
     "@trackdraw/viewer": "1.0.6",
     "@types/node": "26.6.6",
     "playwright": "1.64.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "7.0.2",
     "wrangler": "4.156.1"
   },
